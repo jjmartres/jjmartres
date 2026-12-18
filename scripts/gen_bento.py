@@ -171,7 +171,7 @@ def bento(theme):
     project("farnswrth", "farnswrth", "soon", "mauve", ["The coding agent that knows", "when to stop and ask."],
             f'<svg x="22" y="22" width="60" height="60" viewBox="{vb}">{inner}</svg>')
     vb, inner = svg_inner(ROOT / "assets" / ("astroagent-symbol-reversed.svg" if dark else "astroagent-symbol.svg"))
-    project("astroagent", "astroagent", "python", "blue", ["Raw subs to finished astrophoto,", "an approval at every stage."],
+    project("astroagent", "astroagent", "skills", "blue", ["Raw subs to finished astrophoto,", "an approval at every stage."],
             f'<svg x="26" y="26" width="52" height="52" viewBox="{vb}">{inner}</svg>')
     png = base64.b64encode((ROOT / "assets/nebulis.png").read_bytes()).decode()
     project("nebulis", "Nebulis", "contrib", "peach", ["Sky forecast, imaging-site", "windows, frame analysis."],
@@ -179,9 +179,9 @@ def bento(theme):
     # stacked layers: one config shared by many agents
     project("agents", "ai-coding-agents", "48★", "yellow", ["One configuration — skills, rules,", "commands — for every agent."],
             badge("teal", '<path d="M52 36l-14 7 14 7 14-7z"/><path d="M38 51l14 7 14-7"/><path d="M38 58l14 7 14-7"/>'))
-    # gauge with a needle near the red zone
-    project("costguard", "opencode-cost-guard", "9★", "yellow", ["Real-time session cost guard,", "warns or stops at your limit."],
-            badge("peach", '<path d="M36 62a16 16 0 1 1 32 0"/><path d="M52 62l9-11"/><circle cx="52" cy="62" r="2.5"/>'))
+    # crescent moon with a trajectory arc and a craft
+    project("apollosim", "apollosim", "rust", "peach", ["Apollo missions in the terminal,", "around the Guidance Computer."],
+            badge("lavender", '<path d="M48 46a12 12 0 1 0 12 15a9 9 0 0 1 -12 -15z"/><path d="M36 42c8-9 22-10 30-2" stroke-dasharray="1 5"/><circle cx="67" cy="41" r="2.6" />'))
     # small robot head with antennas
     project("reachy", "Reachy Mini", "10★", "yellow", ["SDK agent skill and mini-apps", "for an expressive robot."],
             badge("pink", '<rect x="37" y="42" width="30" height="22" rx="9"/><circle cx="46" cy="53" r="2.2"/><circle cx="58" cy="53" r="2.2"/>'
