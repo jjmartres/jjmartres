@@ -2,9 +2,11 @@
 """Generate the bento tiles of the profile README (Catppuccin Latte / Macchiato).
 
 Usage: python3 scripts/gen_bento.py
-Writes assets/bento/<tile>-<light|dark>.svg from the logos in assets/, then
-refreshes the ?v=<hash> suffix of every tile URL in README.md so GitHub and
-browsers never show a cached tile after a change.
+Writes assets/bento/<tile>-<light|dark>.<hash>.svg from the logos in assets/,
+removes the previous files of each tile, and points README.md at the new
+names. The hash is in the file name, not in a ?v= query: GitHub redirects
+images to raw.githubusercontent.com and drops the query, so only a new name
+keeps browsers from showing a cached tile after a change.
 """
 import base64
 import hashlib
@@ -245,17 +247,20 @@ def bento(theme):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    names = {}
     for theme in ("light", "dark"):
         for name, svg in bento(theme).items():
-            (OUT / f"{name}-{theme}.svg").write_text(svg.strip() + "\n")
+            data = (svg.strip() + "\n").encode()
+            stem = f"{name}-{theme}"
+            fname = f"{stem}.{hashlib.sha1(data).hexdigest()[:8]}.svg"
+            for old in OUT.glob(f"{stem}*.svg"):
+                if re.fullmatch(rf"{stem}(\.[0-9a-f]{{8}})?\.svg", old.name) and old.name != fname:
+                    old.unlink()
+            (OUT / fname).write_bytes(data)
+            names[stem] = fname
     readme = ROOT / "README.md"
-    text = readme.read_text()
-
-    def version(m):
-        digest = hashlib.sha1((ROOT / m.group(1)).read_bytes()).hexdigest()[:8]
-        return f'{m.group(1)}?v={digest}"'
-
-    text = re.sub(r'(assets/bento/[a-z]+-(?:light|dark)\.svg)(?:\?v=[0-9a-f]+)?"', version, text)
+    text = re.sub(r'assets/bento/([a-z]+-(?:light|dark))(?:\.[0-9a-f]{8})?\.svg(?:\?v=[0-9a-f]+)?"',
+                  lambda m: f'assets/bento/{names[m.group(1)]}"', readme.read_text())
     readme.write_text(text)
     print("ok")
 
